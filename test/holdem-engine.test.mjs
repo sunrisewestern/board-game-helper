@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as E from '../apps/holdem/src/engine.js';
+import * as E from '../apps/holdem/engine.js';
 
 const table = (stacks, bb = 10) => ({
   players: stacks.map((s, i) => ({ id: 'p' + i, n: 'P' + i, on: true, st: s, buy: s })),

@@ -1,55 +1,7 @@
 import { DurableObject as e } from 'cloudflare:workers';
-import t from '../dist/page.html';
-const s = 'ABCDEFGHJKMNPQRSTUVWXYZ',
-  n = (e, t) => Array.from(crypto.getRandomValues(new Uint8Array(e)), (e) => t[e % t.length]).join(''),
-  r = () => n(24, s + s.toLowerCase() + '23456789');
-export default {
-  async fetch(e, o) {
-    const i = new URL(e.url),
-      q = /^\/story(\/|$)/.test(i.pathname),
-      p = i.pathname.replace(/^\/(story|shuoshu)(?=\/|$)/, ''),
-      a = p.split('/');
-    if (!q && 'api' !== a[1] && 'ws' !== a[1])
-      return new Response(null, {
-        status: 302,
-        headers: {
-          location: /^\/[hr]\/[A-Za-z]{4}\/?$/.test(p)
-            ? '/story' + p
-            : ('' === p || '/' === p) && !i.search
-              ? '/story'
-              : '/',
-          'cache-control': 'no-store',
-        },
-      });
-    if ('api' === a[1]) {
-      if ('new' !== a[2] || 'POST' !== e.method) return new Response('not found', { status: 404 });
-      for (let e = 0; e < 8; e++) {
-        const e = n(4, s),
-          t = r();
-        if (await o.ROOM.getByName(e).create(e, t)) return Response.json({ code: e, key: t });
-      }
-      return new Response('busy', { status: 503 });
-    }
-    if ('ws' === a[1]) {
-      const t = e.headers.get('Origin');
-      return /^[A-Z]{4}$/.test(a[2] || '') &&
-        'websocket' === e.headers.get('Upgrade') &&
-        t &&
-        new URL(t).host === i.host
-        ? o.ROOM.getByName(a[2]).fetch(e)
-        : new Response('bad request', { status: 400 });
-    }
-    return new Response(t, {
-      headers: {
-        'content-type': 'text/html;charset=utf-8',
-        'cache-control': 'no-cache',
-        'x-frame-options': 'DENY',
-        'referrer-policy': 'no-referrer',
-        'x-robots-tag': 'noindex',
-      },
-    });
-  },
-};
+import { token as r } from '../../src/rooms.js';
+
+// 一轮的得分：e 是这一轮的出牌和投票，t 是规则开关
 function o(e, t) {
   const s = e.own[e.s][0],
     n = e.who.filter((t) => t !== e.s),

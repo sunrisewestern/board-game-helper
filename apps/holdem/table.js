@@ -1,50 +1,8 @@
 import { DurableObject } from 'cloudflare:workers';
+import { token } from '../../src/rooms.js';
 import * as E from './engine.js';
-import page from '../dist/page.html';
-const UP = 'ABCDEFGHJKMNPQRSTUVWXYZ',
-  BASE = '/holdem',
-  OLD = '/dezhou';
-const rnd = (n, s) => Array.from(crypto.getRandomValues(new Uint8Array(n)), (x) => s[x % s.length]).join('');
-const tok = () => rnd(24, UP + UP.toLowerCase() + '23456789');
 
-export default {
-  async fetch(req, env) {
-    const u = new URL(req.url),
-      p = u.pathname.slice(BASE.length).split('/');
-    if (!/^\/(holdem|dezhou)(\/|$)/.test(u.pathname)) return Response.redirect(u.origin + '/', 302);
-    // 旧的拼音网址：页面跳到新地址；已经打开的旧页面仍能用 api 和 ws
-    if (u.pathname.startsWith(OLD) && p[1] !== 'api' && p[1] !== 'ws')
-      return Response.redirect(u.origin + BASE + u.pathname.slice(OLD.length) + u.search, 302);
-    if (p[1] === 'api') {
-      if (p[2] !== 'new' || req.method !== 'POST') return new Response('not found', { status: 404 });
-      for (let i = 0; i < 8; i++) {
-        const code = rnd(4, UP),
-          key = tok();
-        if (await env.TABLE.getByName(code).create(code, key)) return Response.json({ code, key });
-      }
-      return new Response('busy', { status: 503 });
-    }
-    if (p[1] === 'ws') {
-      const o = req.headers.get('Origin');
-      return /^[A-Z]{4}$/.test(p[2] || '') &&
-        req.headers.get('Upgrade') === 'websocket' &&
-        o &&
-        new URL(o).host === u.host
-        ? env.TABLE.getByName(p[2]).fetch(req)
-        : new Response('bad request', { status: 400 });
-    }
-    return new Response(page, {
-      headers: {
-        'content-type': 'text/html;charset=utf-8',
-        'cache-control': 'no-cache',
-        'x-frame-options': 'DENY',
-        'referrer-policy': 'no-referrer',
-        'x-robots-tag': 'noindex',
-      },
-    });
-  },
-};
-
+// 一张牌桌。筹码和下注规则都在 engine.js，这里只管座位、权限和同步。
 export class Table extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -106,7 +64,7 @@ export class Table extends DurableObject {
     return r;
   }
   release(p) {
-    p.token = tok();
+    p.token = token();
     for (const w of this.ctx.getWebSockets()) {
       const m = w.deserializeAttachment() || {};
       if (m.pid === p.id) {
@@ -248,7 +206,7 @@ export class Table extends DurableObject {
     if ((!p || !p.on) && g.players.filter((x) => x.on).length >= 10) return { err: 'full' };
     if (!p) {
       if (g.players.length >= 40) return { err: 'many' };
-      p = { id: 'p' + ++g.seq, token: tok(), n, on: true, st: g.stack, buy: g.stack };
+      p = { id: 'p' + ++g.seq, token: token(), n, on: true, st: g.stack, buy: g.stack };
       g.players.push(p);
     }
     p.n = n;
