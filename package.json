@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Phone and big-screen helpers for real-life board game nights",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },

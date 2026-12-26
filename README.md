@@ -55,3 +55,7 @@ npm run deploy
 ## 关于源码
 
 `apps/story` 和 `apps/codewords` 的部分代码是从压缩版还原并重新排版的，所以变量名很短。
+
+## 许可证
+
+[MIT](LICENSE)
