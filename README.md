@@ -43,7 +43,7 @@ npm run dev        # 打开终端里显示的地址，默认 http://localhost:87
 
 ## 部署
 
-推送到 `main` 后，Cloudflare 会自动构建并上线。
+推送到 `main` 后，Cloudflare 会先跑 `npm test`，通过了才自动上线。
 
 要部署到自己的账号：把 `wrangler.jsonc` 里的域名换成你的，然后运行
 
