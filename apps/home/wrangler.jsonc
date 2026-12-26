@@ -1,0 +1,9 @@
+{
+  "name": "play-home",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "build": { "command": "node ../../scripts/build.mjs home", "watch_dir": "src" },
+  "routes": [{ "pattern": "play.cxxtms.com/", "zone_name": "cxxtms.com" }]
+}

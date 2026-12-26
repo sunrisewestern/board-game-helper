@@ -1,0 +1,25 @@
+{
+  "name": "board-game-helper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Phone and big-screen helpers for real-life board game nights",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "dev:home": "wrangler dev --cwd apps/home",
+    "dev:story": "wrangler dev --cwd apps/story",
+    "dev:codewords": "wrangler dev --cwd apps/codewords",
+    "dev:holdem": "wrangler dev --cwd apps/holdem",
+    "deploy:home": "wrangler deploy --cwd apps/home",
+    "deploy:story": "wrangler deploy --cwd apps/story",
+    "deploy:codewords": "wrangler deploy --cwd apps/codewords",
+    "deploy:holdem": "wrangler deploy --cwd apps/holdem",
+    "deploy": "npm run deploy:story && npm run deploy:codewords && npm run deploy:holdem && npm run deploy:home"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "wrangler": "^4.177.0"
+  }
+}

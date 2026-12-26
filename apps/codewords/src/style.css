@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light dark;
+  --red: light-dark(#c62f2a, #8c2220);
+  --blue: light-dark(#1f57c3, #173f8f);
+  --ink: #19191e;
+  --card: light-dark(#fff, #ebe8e1);
+  --ro: #6a1010;
+  --bo: #0b2760;
+  --no: #d8c7a3;
+  --xo: #0c0c0e;
+  --big:
+    'ZCOOL QingKe HuangYou', 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink);
+  color: #fff;
+  font:
+    16px/1.55 'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+  transition: background 0.35s;
+}
+body[data-bg='r'] {
+  background: var(--red);
+}
+body[data-bg='b'] {
+  background: var(--blue);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--big);
+  font-weight: 400;
+  line-height: 1.05;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.26);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+button.go {
+  background: #fff;
+  color: #19191e;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #19191e;
+  font-size: 16px;
+}
+[hidden] {
+  display: none !important;
+}
+.in {
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: max(16px, 3vw);
+}
+.sm {
+  font-size: 14px;
+}
+html[data-l='zh'] .en:not(.w *),
+html[data-l='en'] .zh:not(.w *) {
+  display: none;
+}
+html[data-l='both'] :is(h1, h2, nav, .two p, .two li) .en {
+  display: block;
+}
+html[data-l='both'] :is(h1, h2) .en {
+  font-size: 0.5em;
+  line-height: 1.2;
+}
+html[data-l='both'] nav .en {
+  font-size: 13px;
+  line-height: 1.1;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,151 @@
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #08262c;
+  color: #fff;
+  font:
+    17px/1.5 'Noto Sans SC',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px max(20px, 3vw);
+}
+h1 {
+  font-size: 24px;
+}
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+section {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+section > svg {
+  flex: 1 1 0;
+  min-height: 200px;
+  width: 100%;
+  display: block;
+}
+.txt {
+  padding: 22px max(20px, 3vw) 30px;
+  display: grid;
+  gap: 12px;
+}
+h2 {
+  font-weight: 400;
+  font-size: clamp(46px, 6vw, 84px);
+  line-height: 1.05;
+}
+.txt p {
+  max-width: 32em;
+}
+.go {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  border-radius: 12px;
+  padding: 14px 20px;
+}
+.go::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+form {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+input,
+button {
+  font: inherit;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 1px solid #4f8d8b;
+  background: #0f3a41;
+  color: #fff;
+  padding: 8px 14px;
+}
+input::placeholder {
+  color: #a9ccc8;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+#e:empty {
+  display: none;
+}
+#s {
+  background: #0c3840;
+}
+#s h2 {
+  font-family: 'ZCOOL XiaoWei', 'Songti SC', serif;
+}
+#s .go {
+  background: #ff6a4d;
+  color: #2a0a04;
+}
+#a {
+  background: #1f57c3;
+}
+#a h2 {
+  font-family: 'ZCOOL QingKe HuangYou', 'PingFang SC', sans-serif;
+}
+#a .go {
+  background: #fff;
+  color: #19191e;
+}
+#d {
+  background: #48101f;
+}
+#d h2 {
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-weight: 900;
+}
+#d .go {
+  background: #ffc83d;
+  color: #260710;
+}
+#d input,
+#d form button {
+  background: #2b0812;
+  border-color: #94465a;
+}
+#d input::placeholder {
+  color: #e9bcae;
+}
+@media (min-width: 840px) and (max-width: 1259px) {
+  #d {
+    grid-column: 1/-1;
+  }
+}
